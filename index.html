@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Real Education Society</title>
+  <link rel="stylesheet" href="styless2.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="file1.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR section-->
+<section>
+  <nav class="px-6 py-4 flex items-center justify-between shadow-lg">
+
+    <!-- Logo  section-->
+    <div class="flex items-center">
+      <svg width="220" height="60" viewBox="0 0 220 60" xmlns="http://www.w3.org/2000/svg">
+        <g class="spin">
+          <circle cx="30" cy="30" r="27" stroke="#e8a817" stroke-width="1.4" stroke-dasharray="3.5 4.5" fill="none" opacity="0.6"/>
+        </g>
+        <circle cx="30" cy="30" r="21" fill="#0d1b2a"/>
+        <polygon points="30,13 43,20 30,27 17,20" fill="#e8a817"/>
+        <circle cx="43" cy="20" r="2" fill="#f5c842"/>
+        <rect x="21" y="31" width="8.5" height="10" rx="1.2" fill="white" opacity="0.92"/>
+        <rect x="30" y="31" width="8.5" height="10" rx="1.2" fill="#cbd5e1" opacity="0.75"/>
+        <rect x="29.2" y="31" width="1.6" height="10" fill="#e8a817"/>
+        <text x="68" y="26" font-family="Georgia,serif" font-size="18" font-weight="700" fill="#fff">Education Society</text>
+        <text x="69" y="44" font-family="Arial,sans-serif" font-size="9.5" fill="#e8a817" letter-spacing="2.5">PROGRESS · UNITY</text>
+        <rect x="68" y="48" width="148" height="2" rx="1" fill="#e8a817" opacity="0.35"/>
+      </svg>
+    </div>
+
+    <!-- Desktop nav links -->
+    <div class="hidden md:flex items-center space-x-2" id="navLinks">
+      <a href="index.html" onclick="setActive(this)" class="text-gray-400 hover:text-white px-4 py-2 text-sm transition rounded-md">Dashboard</a>
+      <a href="#" onclick="setActive(this)" class="text-gray-400 hover:text-white px-4 py-2 text-sm transition rounded-md">About Us</a>
+      <a href="courses.html" onclick="setActive(this)" class="nav-active text-white px-4 py-2 text-sm font-medium rounded-md">Courses</a>
+      <a href="blog.html" onclick="setActive(this)" class="text-gray-400 hover:text-white px-4 py-2 text-sm transition rounded-md">Blog</a>
+      <a href="contect.html" onclick="setActive(this)" class="text-gray-400 hover:text-white px-4 py-2 text-sm transition rounded-md">Contact Us</a>
+    </div>
+
+    <!-- Desktop right -->
+    <div class="hidden md:flex items-center space-x-3">
+      <div class="flex items-center bg-gray-800 rounded-lg px-3 py-2 space-x-2">
+        <svg class="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 105 11a6 6 0 0012 0z"/>
+        </svg>
+        <input type="text" placeholder="Search..." class="bg-transparent text-sm text-gray-300 outline-none w-32"/>
+      </div>
+      <button class="bg-indigo-500 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition">+ New Job</button>
+      <button class="text-gray-400 hover:text-white">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+        </svg>
+      </button>
+      <div class="h-9 w-9 rounded-full overflow-hidden border-2 border-gray-600">
+        <img src="img/people.png" alt="User" class="h-full w-full object-cover">
+      </div>
+    </div>
+
+    <!-- Mobile right -->
+    <div class="flex md:hidden items-center space-x-3">
+      <button class="text-gray-400">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 105 11a6 6 0 0012 0z"/>
+        </svg>
+      </button>
+      <div class="h-8 w-8 rounded-full overflow-hidden border-2 border-gray-600">
+        <img src="img/people.png" alt="User" class="h-full w-full object-cover">
+      </div>
+      <button onclick="toggleMobileMenu()" class="text-gray-400">
+        <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+          <circle cx="5" cy="12" r="2"/>
+          <circle cx="12" cy="12" r="2"/>
+          <circle cx="19" cy="12" r="2"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile quick links -->
+  <div class="flex md:hidden justify-around px-4 py-3 border-t border-gray-800">
+    <a href="#" class="text-gray-400 text-xs">Dashboard</a>
+    <a href="#" class="text-indigo-400 text-xs font-semibold">Courses</a>
+<a href="contect.html" onclick="setActive(this)" class="text-gray-400 hover:text-white px-4 py-2 text-sm transition rounded-md">Contact Us</a>  </div>
+
+  <!-- Mobile dropdown -->
+  <div id="mobileMenu" class="md:hidden flex-col px-6 py-4 space-y-1 border-t border-gray-800">
+    <a href="#" class="block text-gray-300 text-sm py-2 px-3 rounded-md hover:bg-gray-800">Dashboard</a>
+    <a href="#" class="block text-gray-300 text-sm py-2 px-3 rounded-md hover:bg-gray-800">About Us</a>
+    <a href="#" class="block text-white text-sm py-2 px-3 rounded-md bg-indigo-500">Courses</a>
+    <a href="blog.html" class="block text-gray-300 text-sm py-2 px-3 rounded-md hover:bg-gray-800">Blog</a>
+    <a href="contect.html" onclick="setActive(this)" class="text-gray-400 hover:text-white px-4 py-2 text-sm transition rounded-md">Contact Us</a>
+    <hr class="border-gray-700 my-2"/>
+    <a href="#" class="block text-red-400 text-sm py-2 px-3 rounded-md hover:bg-gray-800">Login / Logout</a>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="max-w-7xl mx-auto px-6 py-10">
+
+  <!-- Page header -->
+  <div class="mb-8">
+    <p class="text-indigo-400 text-xs font-semibold tracking-widest uppercase mb-2">Learn at your pace</p>
+    <h1 class="page-title text-3xl md:text-4xl font-bold text-white mb-1">All Courses</h1>
+    <!-- <p class="text-gray-400 text-sm">৩টি category তে মোট ১২টি course — যেকোনো সময় শেখো।</p> -->
+  </div>
+
+  <!-- Category filter -->
+  <div class="flex flex-wrap gap-2 mb-8" id="catFilters">
+    <button class="cat-btn active text-sm px-4 py-2 rounded-full text-white" onclick="filterCat('all', this)">সব Course</button>
+    <button class="cat-btn text-sm px-4 py-2 rounded-full text-gray-300" onclick="filterCat('programming', this)">💻 Programming & Web Dev</button>
+    <button class="cat-btn text-sm px-4 py-2 rounded-full text-gray-300" onclick="filterCat('design', this)">🎨 Design & UI/UX</button>
+    <button class="cat-btn text-sm px-4 py-2 rounded-full text-gray-300" onclick="filterCat('english', this)">🗣️ English & Language</button>
+  </div>
+
+  <!-- Course grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5" id="courseGrid">
+
+    <!-- Programming -->
+    <div class="course-card" data-cat="programming" onclick="openPlaylist('html')">
+      <div class="thumb" style="background:linear-gradient(135deg,#1e3a5f,#2563eb);">🌐</div>
+      <div class="p-4">
+        <div class="flex items-center justify-between mb-2">
+          <span class="badge" style="background:rgba(37,99,235,0.18);color:#60a5fa;">Programming</span>
+          <span class="text-xs text-gray-500">12 lessons</span>
+        </div>
+        <h3 class="text-white font-semibold text-sm mb-1">HTML & CSS Fundamentals</h3>
+        <p class="text-gray-500 text-xs mb-3">Web এর ভিত্তি শেখো।</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
+        <p class="text-xs text-gray-500 mt-1">60% complete</p>
+      </div>
+    </div>
+
+    <div class="course-card" data-cat="programming" onclick="openPlaylist('js')">
+      <div class="thumb" style="background:linear-gradient(135deg,#3b2f00,#f59e0b);">⚡</div>
+      <div class="p-4">
+        <div class="flex items-center justify-between mb-2">
+          <span class="badge" style="background:rgba(245,158,11,0.15);color:#fbbf24;">Programming</span>
+          <span class="text-xs text-gray-500">18 lessons</span>
+        </div>
+        <h3 class="text-white font-semibold text-sm mb-1">JavaScript Mastery</h3>
+        <p class="text-gray-500 text-xs mb-3">DOM, Events, ES6+ শেখো।</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:30%"></div></div>
+        <p class="text-xs text-gray-500 mt-1">30% complete</p>
+      </div>
+    </div>
+
+    <div class="course-card" data-cat="programming" onclick="openPlaylist('react')">
+      <div class="thumb" style="background:linear-gradient(135deg,#0c2340,#06b6d4);">⚛️</div>
+      <div class="p-4">
+        <div class="flex items-center justify-between mb-2">
+          <span class="badge" style="background:rgba(6,182,212,0.15);color:#22d3ee;">Programming</span>
+          <span class="text-xs text-gray-500">22 lessons</span>
+        </div>
+        <h3 class="text-white font-semibold text-sm mb-1">React.js Complete Course</h3>
+        <p class="text-gray-500 text-xs mb-3">Component, State, Hooks শেখো।</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+        <p class="text-xs text-gray-500 mt-1">শুরু করোনি</p>
+      </div>
+    </div>
+
+    <div class="course-card" data-cat="programming" onclick="openPlaylist('python')">
+      <div class="thumb" style="background:linear-gradient(135deg,#1a3300,#4ade80);">🐍</div>
+      <div class="p-4">
+        <div class="flex items-center justify-between mb-2">
+          <span class="badge" style="background:rgba(74,222,128,0.15);color:#4ade80;">Programming</span>
+          <span class="text-xs text-gray-500">16 lessons</span>
+        </div>
+        <h3 class="text-white font-semibold text-sm mb-1">Python for Beginners</h3>
+        <p class="text-gray-500 text-xs mb-3">Basics থেকে automation পর্যন্ত।</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:10%"></div></div>
+        <p class="text-xs text-gray-500 mt-1">10% complete</p>
+      </div>
+    </div>
+
+    <!-- Design -->
+    <div class="course-card" data-cat="design" onclick="openPlaylist('figma')">
+      <div class="thumb" style="background:linear-gradient(135deg,#2d0a3e,#a855f7);">🎨</div>
+      <div class="p-4">
+        <div class="flex items-center justify-between mb-2">
+          <span class="badge" style="background:rgba(168,85,247,0.15);color:#c084fc;">Design</span>
+          <span class="text-xs text-gray-500">14 lessons</span>
+        </div>
+        <h3 class="text-white font-semibold text-sm mb-1">Figma UI/UX Design</h3>
+        <p class="text-gray-500 text-xs mb-3">Wireframe থেকে prototype পর্যন্ত।</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:45%"></div></div>
+        <p class="text-xs text-gray-500 mt-1">45% complete</p>
+      </div>
+    </div>
+
+    <div class="course-card" data-cat="design" onclick="openPlaylist('color')">
+      <div class="thumb" style="background:linear-gradient(135deg,#3d0000,#ef4444);">🌈</div>
+      <div class="p-4">
+        <div class="flex items-center justify-between mb-2">
+          <span class="badge" style="background:rgba(239,68,68,0.15);color:#f87171;">Design</span>
+          <span class="text-xs text-gray-500">10 lessons</span>
+        </div>
+        <h3 class="text-white font-semibold text-sm mb-1">Color Theory & Typography</h3>
+        <p class="text-gray-500 text-xs mb-3">রঙ ও font এর সঠিক ব্যবহার।</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+        <p class="text-xs text-gray-500 mt-1">শুরু করোনি</p>
+      </div>
+    </div>
+
+    <div class="course-card" data-cat="design" onclick="openPlaylist('ux')">
+      <div class="thumb" style="background:linear-gradient(135deg,#001a2d,#0ea5e9);">🔬</div>
+      <div class="p-4">
+        <div class="flex items-center justify-between mb-2">
+          <span class="badge" style="background:rgba(14,165,233,0.15);color:#38bdf8;">Design</span>
+          <span class="text-xs text-gray-500">11 lessons</span>
+        </div>
+        <h3 class="text-white font-semibold text-sm mb-1">UX Research & Thinking</h3>
+        <p class="text-gray-500 text-xs mb-3">User এর মন বোঝো।</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:20%"></div></div>
+        <p class="text-xs text-gray-500 mt-1">20% complete</p>
+      </div>
+    </div>
+
+    <!-- English -->
+    <div class="course-card" data-cat="english" onclick="openPlaylist('spoken')">
+      <div class="thumb" style="background:linear-gradient(135deg,#001f1f,#14b8a6);">🗣️</div>
+      <div class="p-4">
+        <div class="flex items-center justify-between mb-2">
+          <span class="badge" style="background:rgba(20,184,166,0.15);color:#2dd4bf;">English</span>
+          <span class="text-xs text-gray-500">20 lessons</span>
+        </div>
+        <h3 class="text-white font-semibold text-sm mb-1">Spoken English A–Z</h3>
+        <p class="text-gray-500 text-xs mb-3">Daily conversation থেকে fluency।</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
+        <p class="text-xs text-gray-500 mt-1">75% complete</p>
+      </div>
+    </div>
+
+    <div class="course-card" data-cat="english" onclick="openPlaylist('grammar')">
+      <div class="thumb" style="background:linear-gradient(135deg,#1f1500,#eab308);">📖</div>
+      <div class="p-4">
+        <div class="flex items-center justify-between mb-2">
+          <span class="badge" style="background:rgba(234,179,8,0.15);color:#facc15;">English</span>
+          <span class="text-xs text-gray-500">15 lessons</span>
+        </div>
+        <h3 class="text-white font-semibold text-sm mb-1">English Grammar Master</h3>
+        <p class="text-gray-500 text-xs mb-3">Grammar এর সব নিয়ম আয়ত্ত করো।</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:50%"></div></div>
+        <p class="text-xs text-gray-500 mt-1">50% complete</p>
+      </div>
+    </div>
+
+    <div class="course-card" data-cat="english" onclick="openPlaylist('writing')">
+      <div class="thumb" style="background:linear-gradient(135deg,#0f0f2d,#6366f1);">✍️</div>
+      <div class="p-4">
+        <div class="flex items-center justify-between mb-2">
+          <span class="badge" style="background:rgba(99,102,241,0.15);color:#818cf8;">English</span>
+          <span class="text-xs text-gray-500">13 lessons</span>
+        </div>
+        <h3 class="text-white font-semibold text-sm mb-1">Academic Writing Skills</h3>
+        <p class="text-gray-500 text-xs mb-3">Essay, report, email লেখা শেখো।</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+        <p class="text-xs text-gray-500 mt-1">শুরু করোনি</p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- PLAYLIST MODAL -->
+<div class="overlay" id="overlay" onclick="closePlaylist(event)">
+  <div class="modal p-6" id="modal" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between mb-5">
+      <h2 class="page-title text-lg font-bold text-white" id="modalTitle">Course Playlist</h2>
+      <button onclick="closePlaylist()" class="text-gray-500 hover:text-white text-xl">✕</button>
+    </div>
+    <div id="lessonList" class="space-y-1"></div>
+  </div>
+</div>
+
+</body>
+</html>

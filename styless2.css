@@ -1,0 +1,130 @@
+* { font-family: 'DM Sans', sans-serif; }
+
+body { background: #0a0f1e; color: #e2e8f0; }
+
+.spin {
+  animation: spin 10s linear infinite;
+  transform-origin: 30px 30px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+#mobileMenu { display: none; }
+
+nav { background: #0d1b2a; }
+
+.page-title { font-family: 'Syne', sans-serif; }
+
+.cat-btn {
+  transition: all 0.2s;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.cat-btn.active,
+.cat-btn:hover {
+  background: #818cf8;
+  border-color: #818cf8;
+  color: #fff;
+}
+
+.course-card {
+  background: #111827;
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+  cursor: pointer;
+}
+.course-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(129,140,248,0.18);
+}
+
+.thumb {
+  height: 155px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(17,24,39,0.9) 100%);
+}
+
+.badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 2px 10px;
+  border-radius: 50px;
+}
+
+.progress-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255,255,255,0.08);
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #818cf8, #a5f3fc);
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(6px);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+}
+.overlay.open { display: flex; }
+
+.modal {
+  background: #111827;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px;
+  width: 92%;
+  max-width: 560px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+.modal::-webkit-scrollbar { width: 5px; }
+.modal::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 3px;
+}
+
+.lesson-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+.lesson-item:hover { background: rgba(129,140,248,0.1); }
+
+.lesson-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(129,140,248,0.15);
+  color: #818cf8;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.lesson-num.done {
+  background: #818cf8;
+  color: #fff;
+}

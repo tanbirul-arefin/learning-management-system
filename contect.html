@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Education Society</title>
+  <link rel="stylesheet" href="styless2.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="file1.js" defer></script>
+  <style>
+    .form-card {
+      background: #111827;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 2.5rem;
+      max-width: 600px;
+      margin: 4rem auto;
+    }
+    .form-input {
+      width: 100%;
+      background: #1f2937;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border 0.2s;
+    }
+    .form-input:focus { border-color: #818cf8; }
+    .form-input::placeholder { color: #4b5563; }
+    textarea.form-input { resize: none; height: 130px; }
+    .form-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #9ca3af;
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+    .submit-btn {
+      width: 100%;
+      background: #818cf8;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 13px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .submit-btn:hover { background: #6366f1; transform: translateY(-1px); }
+    .success-msg {
+      display: none;
+      background: rgba(74,222,128,0.1);
+      border: 1px solid rgba(74,222,128,0.3);
+      color: #4ade80;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      text-align: center;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<section>
+  <nav class="px-6 py-4 flex items-center justify-between shadow-lg">
+
+    <!-- Logo -->
+    <div class="flex items-center">
+      <svg width="220" height="60" viewBox="0 0 220 60" xmlns="http://www.w3.org/2000/svg">
+        <g class="spin">
+          <circle cx="30" cy="30" r="27" stroke="#e8a817" stroke-width="1.4" stroke-dasharray="3.5 4.5" fill="none" opacity="0.6"/>
+        </g>
+        <circle cx="30" cy="30" r="21" fill="#0d1b2a"/>
+        <polygon points="30,13 43,20 30,27 17,20" fill="#e8a817"/>
+        <circle cx="43" cy="20" r="2" fill="#f5c842"/>
+        <rect x="21" y="31" width="8.5" height="10" rx="1.2" fill="white" opacity="0.92"/>
+        <rect x="30" y="31" width="8.5" height="10" rx="1.2" fill="#cbd5e1" opacity="0.75"/>
+        <rect x="29.2" y="31" width="1.6" height="10" fill="#e8a817"/>
+        <text x="68" y="26" font-family="Georgia,serif" font-size="18" font-weight="700" fill="#fff">Education Society</text>
+        <text x="69" y="44" font-family="Arial,sans-serif" font-size="9.5" fill="#e8a817" letter-spacing="2.5">PROGRESS · UNITY</text>
+        <rect x="68" y="48" width="148" height="2" rx="1" fill="#e8a817" opacity="0.35"/>
+      </svg>
+    </div>
+
+    <!-- Desktop nav links -->
+    <div class="hidden md:flex items-center space-x-2" id="navLinks">
+      <a href="index.html" onclick="setActive(this)" class="text-gray-400 hover:text-white px-4 py-2 text-sm transition rounded-md">Dashboard</a>
+      <a href="#" onclick="setActive(this)" class="text-gray-400 hover:text-white px-4 py-2 text-sm transition rounded-md">About Us</a>
+      <a href="courses.html" onclick="setActive(this)" class="text-gray-400 hover:text-white px-4 py-2 text-sm transition rounded-md">Courses</a>
+      <a href="#" onclick="setActive(this)" class="text-gray-400 hover:text-white px-4 py-2 text-sm transition rounded-md">Blog</a>
+      <a href="contect.html" onclick="setActive(this)" class="nav-active text-white px-4 py-2 text-sm font-medium rounded-md">Contact Us</a>
+    </div>
+
+    <!-- Desktop right -->
+    <div class="hidden md:flex items-center space-x-3">
+      <div class="flex items-center bg-gray-800 rounded-lg px-3 py-2 space-x-2">
+        <svg class="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 105 11a6 6 0 0012 0z"/>
+        </svg>
+        <input type="text" placeholder="Search..." class="bg-transparent text-sm text-gray-300 outline-none w-32"/>
+      </div>
+      <button class="bg-indigo-500 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition">+ New Job</button>
+      <button class="text-gray-400 hover:text-white">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+        </svg>
+      </button>
+      <div class="h-9 w-9 rounded-full overflow-hidden border-2 border-gray-600">
+        <img src="img/people.png" alt="User" class="h-full w-full object-cover">
+      </div>
+    </div>
+
+    <!-- Mobile right -->
+    <div class="flex md:hidden items-center space-x-3">
+      <button class="text-gray-400">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 105 11a6 6 0 0012 0z"/>
+        </svg>
+      </button>
+      <div class="h-8 w-8 rounded-full overflow-hidden border-2 border-gray-600">
+        <img src="img/people.png" alt="User" class="h-full w-full object-cover">
+      </div>
+      <button onclick="toggleMobileMenu()" class="text-gray-400">
+        <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+          <circle cx="5" cy="12" r="2"/>
+          <circle cx="12" cy="12" r="2"/>
+          <circle cx="19" cy="12" r="2"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile quick links -->
+  <div class="flex md:hidden justify-around px-4 py-3 border-t border-gray-800">
+    <a href="index.html" class="text-gray-400 text-xs">Dashboard</a>
+    <a href="courses.html" class="text-gray-400 text-xs">Courses</a>
+    <a href="contect.html" class="text-indigo-400 text-xs font-semibold">Contact Us</a>
+  </div>
+
+  <!-- Mobile dropdown -->
+  <div id="mobileMenu" class="md:hidden flex-col px-6 py-4 space-y-1 border-t border-gray-800">
+    <a href="index.html" class="block text-gray-300 text-sm py-2 px-3 rounded-md hover:bg-gray-800">Dashboard</a>
+    <a href="#" class="block text-gray-300 text-sm py-2 px-3 rounded-md hover:bg-gray-800">About Us</a>
+    <a href="courses.html" class="block text-gray-300 text-sm py-2 px-3 rounded-md hover:bg-gray-800">Courses</a>
+    <a href="#" class="block text-gray-300 text-sm py-2 px-3 rounded-md hover:bg-gray-800">Blog</a>
+    <a href="contect.html" class="block text-white text-sm py-2 px-3 rounded-md bg-indigo-500">Contact Us</a>
+    <hr class="border-gray-700 my-2"/>
+    <a href="#" class="block text-red-400 text-sm py-2 px-3 rounded-md hover:bg-gray-800">Login / Logout</a>
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<div class="px-4">
+  <div class="form-card">
+    <p class="text-indigo-400 text-xs font-semibold tracking-widest uppercase mb-1">আমাদের সাথে যোগাযোগ করো</p>
+    <h2 style="font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:0.3rem;">Contact Us</h2>
+    <p style="color:#6b7280;font-size:0.85rem;margin-bottom:2rem;">যেকোনো প্রশ্ন বা সমস্যায় আমরা সাহায্য করতে প্রস্তুত।</p>
+
+    <div style="display:flex;flex-direction:column;gap:1.1rem;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        <div>
+          <label class="form-label">Name</label>
+          <input type="text" class="form-input" placeholder="তোমার নাম" id="name"/>
+        </div>
+        <div>
+          <label class="form-label">Phone</label>
+          <input type="tel" class="form-input" placeholder="01XXXXXXXXX" id="phone"/>
+        </div>
+      </div>
+      <div>
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" placeholder="example@email.com" id="email"/>
+      </div>
+      <div>
+        <label class="form-label">Subject</label>
+        <input type="text" class="form-input" placeholder="বিষয়টা কী?" id="subject"/>
+      </div>
+      <div>
+        <label class="form-label">Message</label>
+        <textarea class="form-input" placeholder="তোমার বার্তা লেখো..." id="message"></textarea>
+      </div>
+      <button class="submit-btn" onclick="submitForm()">পাঠিয়ে দাও →</button>
+      <div class="success-msg" id="successMsg">
+        ✓ তোমার message পাঠানো হয়েছে! আমরা শীঘ্রই যোগাযোগ করব।
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function submitForm() {
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const message = document.getElementById('message').value;
+  if (!name || !email || !message) {
+    alert('Name, Email এবং Message অবশ্যই পূরণ করো।');
+    return;
+  }
+  document.getElementById('successMsg').style.display = 'block';
+  document.getElementById('name').value = '';
+  document.getElementById('phone').value = '';
+  document.getElementById('email').value = '';
+  document.getElementById('subject').value = '';
+  document.getElementById('message').value = '';
+}
+</script>
+
+</body>
+</html>
